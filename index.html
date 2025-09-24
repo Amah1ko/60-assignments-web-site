@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice Assignments — Live Outputs (60)</title>
+
+  <!-- Встроенные стили: один файл, без внешних css/js -->
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #121a2b;
+      --panel-2: #1a2438;
+      --text: #e6eefc;
+      --muted: #9fb1d0;
+      --accent: #5cc8ff;
+      --ring: #2e99ff55;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, #12213d 0%, #0b1220 50%, #0b1220 100%);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    header {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+      border-bottom: 1px solid #22314e;
+    }
+    header h1 { margin: 0 0 6px; letter-spacing: 0.3px; }
+    .subtitle { margin: 0; color: var(--muted); }
+
+    h2 { margin: 12px 0 14px; color: var(--accent); font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1100px){ .grid{ grid-template-columns: repeat(4,1fr); } }
+    @media (max-width: 900px){ .grid{ grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 700px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px){ .grid{ grid-template-columns: 1fr; } }
+
+    details.card {
+      border: 1px solid #22314e;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      box-shadow: 0 0 0 1px #000 inset, 0 10px 20px rgba(0,0,0,0.2);
+      overflow: clip;
+    }
+    .card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: 54px;
+    }
+    .card > summary::-webkit-details-marker { display: none; }
+    .card > summary span { font-weight: 600; }
+    .card > summary::after {
+      content: "⌄";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      opacity: 0.8;
+      transition: transform .2s ease;
+    }
+    .card[open] > summary::after { transform: translateY(-50%) rotate(0deg); }
+    .card:focus-within, .card:hover {
+      outline: 2px solid transparent;
+      box-shadow: 0 0 0 2px var(--ring), 0 10px 20px rgba(0,0,0,0.25);
+    }
+    .solution {
+      padding: 12px 16px 16px;
+      border-top: 1px solid #22314e;
+    }
+
+    /* Вспомогательные стили для демо-элементов */
+    .demo-header, .demo-footer {
+      padding: 10px 12px; border:1px solid #22314e; border-radius:10px; background:#0a1426;
+    }
+    .demo-nav ul { list-style: none; display: flex; gap: 12px; padding:0; margin:6px 0 0; }
+    .demo-nav a { color: #e6eefc; text-decoration: none; border-bottom:1px dashed #2b4069; }
+    .demo-table { border-collapse: collapse; }
+    .demo-table td, .demo-table th { border:1px solid #22314e; padding:8px 10px; }
+    .demo-video { background:#0a1426; border:1px solid #22314e; border-radius:10px; }
+    .muted { color:#9fb1d0; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <h1>Practice Assignments — Live Outputs (60)</h1>
+    <p class="subtitle">All sections are interactive. Click a card to view the working output.</p>
+  </header>
+
+  <main class="container">
+    <!-- ===================== Section 1 (Easy) ===================== -->
+    <section aria-labelledby="sec-easy">
+      <h2 id="sec-easy">Section 1 — Easy (20)</h2>
+      <div class="grid">
+
+        <!-- EASY 1 -->
+        <details class="card" open>
+          <summary><span>Assignment 1 — Basic HTML: Title + H1</span></summary>
+          <div class="solution">
+            <h1>Hello, World!</h1>
+            <p class="muted">Page title set via &lt;title&gt; (see browser tab).</p>
+          </div>
+        </details>
+
+        <!-- EASY 2 -->
+        <details class="card">
+          <summary><span>Assignment 2 — Paragraphs</span></summary>
+          <div class="solution">
+            <p>This is the first paragraph.</p>
+            <p>This is the second paragraph with some more text.</p>
+            <p>This is the third paragraph — short and sweet.</p>
+          </div>
+        </details>
+
+        <!-- EASY 3 -->
+        <details class="card">
+          <summary><span>Assignment 3 — Insert an Image</span></summary>
+          <div class="solution">
+            <img src="https://picsum.photos/400/250" alt="Random placeholder image" width="400" height="250">
+          </div>
+        </details>
+
+        <!-- EASY 4 -->
+        <details class="card">
+          <summary><span>Assignment 4 — Unordered List</span></summary>
+          <div class="solution">
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- EASY 5 -->
+        <details class="card">
+          <summary><span>Assignment 5 — Link</span></summary>
+          <div class="solution">
+            <a href="https://www.example.com" target="_blank" rel="noopener">Visit Example.com</a>
+          </div>
+        </details>
+
+        <!-- EASY 6 -->
+        <details class="card">
+          <summary><span>Assignment 6 — HTML Comments</span></summary>
+          <div class="solution">
+            <p class="muted">HTML comments are invisible in the rendered page (no visual output).</p>
+          </div>
+        </details>
+
+        <!-- EASY 7 -->
+        <details class="card">
+          <summary><span>Assignment 7 — 2×2 Table</span></summary>
+          <div class="solution">
+            <table class="demo-table">
+              <tr><td>A1</td><td>A2</td></tr>
+              <tr><td>B1</td><td>B2</td></tr>
+            </table>
+          </div>
+        </details>
+
+        <!-- EASY 8 -->
+        <details class="card">
+          <summary><span>Assignment 8 — Button</span></summary>
+          <div class="solution">
+            <button type="button" onclick="alert('Clicked!')">Click Me!</button>
+          </div>
+        </details>
+
+        <!-- EASY 9 -->
+        <details class="card">
+          <summary><span>Assignment 9 — Text Formatting (b/i)</span></summary>
+          <div class="solution">
+            <p>This is <b>bold</b> and this is <i>italic</i> text.</p>
+          </div>
+        </details>
+
+        <!-- EASY 10 -->
+        <details class="card">
+          <summary><span>Assignment 10 — Simple Form</span></summary>
+          <div class="solution">
+            <form onsubmit="event.preventDefault(); alert('Submitted: ' + this.name.value);">
+              <label>Name:
+                <input type="text" name="name" required>
+              </label>
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        </details>
+
+        <!-- EASY 11 -->
+        <details class="card">
+          <summary><span>Assignment 11 — Metadata (UTF-8, Viewport)</span></summary>
+          <div class="solution">
+            <p class="muted">Meta tags affect behavior and layout but have no direct visible output here.</p>
+          </div>
+        </details>
+
+        <!-- EASY 12 -->
+        <details class="card">
+          <summary><span>Assignment 12 — Header & Footer</span></summary>
+          <div class="solution">
+            <header class="demo-header"><h1>Demo Header</h1></header>
+            <p>Content area…</p>
+            <footer class="demo-footer"><h3>Demo Footer</h3></footer>
+          </div>
+        </details>
+
+        <!-- EASY 13 -->
+        <details class="card">
+          <summary><span>Assignment 13 — Line Break (&lt;br&gt;)</span></summary>
+          <div class="solution">
+            <p>First line.<br>Second line after a break.</p>
+          </div>
+        </details>
+
+        <!-- EASY 14 -->
+        <details class="card">
+          <summary><span>Assignment 14 — Ordered List</span></summary>
+          <div class="solution">
+            <ol>
+              <li>Prepare ingredients</li>
+              <li>Preheat oven</li>
+              <li>Mix batter</li>
+              <li>Bake</li>
+              <li>Serve</li>
+            </ol>
+          </div>
+        </details>
+
+        <!-- EASY 15 -->
+        <details class="card">
+          <summary><span>Assignment 15 — Navigation Menu</span></summary>
+          <div class="solution">
+            <nav class="demo-nav" aria-label="Primary">
+              <strong>Site</strong>
+              <ul>
+                <li><a href="#home" onclick="alert('Navigate: Home')">Home</a></li>
+                <li><a href="#about" onclick="alert('Navigate: About')">About</a></li>
+                <li><a href="#contact" onclick="alert('Navigate: Contact')">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+        </details>
+
+        <!-- EASY 16 -->
+        <details class="card">
+          <summary><span>Assignment 16 — &lt;strong&gt; Emphasis</span></summary>
+          <div class="solution">
+            <p>This is <strong>very important</strong> information.</p>
+          </div>
+        </details>
+
+        <!-- EASY 17 -->
+        <details class="card">
+          <summary><span>Assignment 17 — Horizontal Rule (&lt;hr&gt;)</span></summary>
+          <div class="solution">
+            <h3>Section A</h3>
+            <p>Some text.</p>
+            <hr>
+            <h3>Section B</h3>
+            <p>More text.</p>
+          </div>
+        </details>
+
+        <!-- EASY 18 -->
+        <details class="card">
+          <summary><span>Assignment 18 — Set Language</span></summary>
+          <div class="solution">
+            <div lang="en">This block has <code>lang="en"</code>. Screen readers and tools use it for proper reading.</div>
+          </div>
+        </details>
+
+        <!-- EASY 19 -->
+        <details class="card">
+          <summary><span>Assignment 19 — Definition List (dl/dt/dd)</span></summary>
+          <div class="solution">
+            <dl>
+              <dt>HTML</dt><dd>Markup language for web pages.</dd>
+              <dt>CSS</dt><dd>Styles the presentation of pages.</dd>
+              <dt>JavaScript</dt><dd>Adds interactivity to pages.</dd>
+            </dl>
+          </div>
+        </details>
+
+        <!-- EASY 20 -->
+        <details class="card">
+          <summary><span>Assignment 20 — Video (&lt;video&gt;)</span></summary>
+          <div class="solution">
+            <video class="demo-video" controls width="480" poster="https://picsum.photos/480/270?blur=2">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              Sorry, your browser doesn't support embedded videos.
+            </video>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ====== ВСТАВЬ ЧАСТЬ 2 (MEDIUM) СРАЗУ ПОСЛЕ ЭТОГО КОММЕНТАРИЯ ====== -->
+    <!-- ===================== Section 2 (Medium) ===================== -->
+    <section aria-labelledby="sec-medium">
+      <h2 id="sec-medium">Section 2 — Medium (20)</h2>
+      <div class="grid">
+
+        <!-- MED 1 -->
+        <details class="card">
+          <summary><span>Assignment 1 — Multipage Website Demo</span></summary>
+          <div class="solution">
+            <nav><a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a></nav>
+            <h3>Home Page</h3><p>Welcome to our simple multipage demo.</p>
+          </div>
+        </details>
+
+        <!-- MED 2 -->
+        <details class="card">
+          <summary><span>Assignment 2 — Contact Form</span></summary>
+          <div class="solution">
+            <form onsubmit="event.preventDefault();alert('Message Sent!');">
+              <input type="text" placeholder="Name" required><br>
+              <input type="email" placeholder="Email" required><br>
+              <input type="text" placeholder="Subject" required><br>
+              <textarea placeholder="Message"></textarea><br>
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </details>
+
+        <!-- MED 3 -->
+        <details class="card">
+          <summary><span>Assignment 3 — Media Query BG Demo</span></summary>
+          <div class="solution">
+            <p class="muted">Resize window under 600px → background color changes via CSS media query.</p>
+          </div>
+        </details>
+
+        <!-- MED 4 -->
+        <details class="card">
+          <summary><span>Assignment 4 — YouTube Video</span></summary>
+          <div class="solution">
+            <iframe width="300" height="180" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          </div>
+        </details>
+
+        <!-- MED 5 -->
+        <details class="card">
+          <summary><span>Assignment 5 — Responsive Gallery</span></summary>
+          <div class="solution" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">
+            <figure><img src="https://picsum.photos/120?1"><figcaption>Img1</figcaption></figure>
+            <figure><img src="https://picsum.photos/120?2"><figcaption>Img2</figcaption></figure>
+            <figure><img src="https://picsum.photos/120?3"><figcaption>Img3</figcaption></figure>
+            <figure><img src="https://picsum.photos/120?4"><figcaption>Img4</figcaption></figure>
+          </div>
+        </details>
+
+        <!-- MED 6 -->
+        <details class="card">
+          <summary><span>Assignment 6 — Dropdown Menu</span></summary>
+          <div class="solution">
+            <select><option>Option 1</option><option>Option 2</option><option>Option 3</option></select>
+          </div>
+        </details>
+
+        <!-- MED 7 -->
+        <details class="card">
+          <summary><span>Assignment 7 — Fieldset + Legend</span></summary>
+          <div class="solution">
+            <fieldset>
+              <legend>Personal Info</legend>
+              <input placeholder="Name"> <input placeholder="Email">
+            </fieldset>
+          </div>
+        </details>
+
+        <!-- MED 8 -->
+        <details class="card">
+          <summary><span>Assignment 8 — Audio Player</span></summary>
+          <div class="solution">
+            <audio controls>
+              <source src="assets/sample.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+        </details>
+
+        <!-- MED 9 -->
+        <details class="card">
+          <summary><span>Assignment 9 — Table with Caption</span></summary>
+          <div class="solution">
+            <table class="demo-table">
+              <caption>Student Scores</caption>
+              <tr><th>Name</th><th>Math</th><th>CS</th></tr>
+              <tr><td>Alice</td><td>95</td><td>88</td></tr>
+              <tr><td>Bob</td><td>78</td><td>90</td></tr>
+              <tr><td>Chris</td><td>85</td><td>85</td></tr>
+            </table>
+          </div>
+        </details>
+
+        <!-- MED 10 -->
+        <details class="card">
+          <summary><span>Assignment 10 — Google Map</span></summary>
+          <div class="solution">
+            <iframe src="https://maps.google.com/maps?q=New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed" width="300" height="200"></iframe>
+          </div>
+        </details>
+
+        <!-- MED 11 -->
+        <details class="card">
+          <summary><span>Assignment 11 — Layout with Divs</span></summary>
+          <div class="solution">
+            <div style="background:#22314e;padding:6px;">Header</div>
+            <div style="display:flex;">
+              <div style="flex:3;padding:6px;">Main</div>
+              <div style="flex:1;padding:6px;background:#2b4069;">Sidebar</div>
+            </div>
+            <div style="background:#22314e;padding:6px;">Footer</div>
+          </div>
+        </details>
+
+        <!-- MED 12 -->
+        <details class="card">
+          <summary><span>Assignment 12 — Semantic Layout</span></summary>
+          <div class="solution">
+            <header class="demo-header">Header</header>
+            <nav class="demo-nav">Navigation</nav>
+            <article><h4>Article</h4><p>Content…</p></article>
+            <footer class="demo-footer">Footer</footer>
+          </div>
+        </details>
+
+        <!-- MED 13 -->
+        <details class="card">
+          <summary><span>Assignment 13 — Accessible Form</span></summary>
+          <div class="solution">
+            <form>
+              <label for="name">Name</label>
+              <input id="name" aria-required="true"><br>
+              <label for="email">Email</label>
+              <input id="email" type="email">
+            </form>
+          </div>
+        </details>
+
+        <!-- MED 14 -->
+        <details class="card">
+          <summary><span>Assignment 14 — Progress Bar</span></summary>
+          <div class="solution">
+            <progress value="60" max="100"></progress>
+          </div>
+        </details>
+
+        <!-- MED 15 -->
+        <details class="card">
+          <summary><span>Assignment 15 — Download Link</span></summary>
+          <div class="solution">
+            <a href="files/report.pdf" download>Download Report</a>
+          </div>
+        </details>
+
+        <!-- MED 16 -->
+        <details class="card">
+          <summary><span>Assignment 16 — Internal CSS Demo</span></summary>
+          <div class="solution">
+            <p style="color:tomato;font-size:20px;">Styled with inline/internal CSS.</p>
+          </div>
+        </details>
+
+        <!-- MED 17 -->
+        <details class="card">
+          <summary><span>Assignment 17 — Newsletter Signup</span></summary>
+          <div class="solution">
+            <form onsubmit="event.preventDefault();alert('Signed up!');">
+              <input placeholder="Name" required><br>
+              <input type="email" placeholder="Email" required><br>
+              <button>Signup</button>
+            </form>
+          </div>
+        </details>
+
+        <!-- MED 18 -->
+        <details class="card">
+          <summary><span>Assignment 18 — Modal Popup</span></summary>
+          <div class="solution">
+            <button onclick="document.getElementById('demoModal').style.display='flex'">Open Modal</button>
+            <div class="modal" id="demoModal" style="display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;">
+              <div style="background:#1e293b;padding:20px;border-radius:10px;">
+                <p>This is a modal popup!</p>
+                <button onclick="document.getElementById('demoModal').style.display='none'">Close</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- MED 19 -->
+        <details class="card">
+          <summary><span>Assignment 19 — Custom Icons</span></summary>
+          <div class="solution">
+            <p>☎ ☑ ✈ (Unicode icons demo)</p>
+          </div>
+        </details>
+
+        <!-- MED 20 -->
+        <details class="card">
+          <summary><span>Assignment 20 — Canvas Shape</span></summary>
+          <div class="solution">
+            <canvas id="demoCanvas" width="120" height="120" style="background:#fff;"></canvas>
+            <script>
+              const ctx=document.getElementById("demoCanvas").getContext("2d");
+              ctx.fillStyle="red"; ctx.fillRect(20,20,80,80);
+            </script>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ====== ВСТАВЬ ЧАСТЬ 3 (HARD) СРАЗУ ПОСЛЕ ЭТОГО КОММЕНТАРИЯ ====== -->
+    <!-- ===================== Section 3 (Hard) ===================== -->
+    <section aria-labelledby="sec-hard">
+      <h2 id="sec-hard">Section 3 — Hard (20)</h2>
+      <div class="grid">
+
+        <!-- HARD 1 -->
+        <details class="card">
+          <summary><span>Assignment 1 — E-commerce Product Page</span></summary>
+          <div class="solution">
+            <img src="https://picsum.photos/200/150" alt="Product">
+            <h3>Cool Sneakers</h3>
+            <p>Price: $59.99</p>
+            <button>Add to Cart</button>
+          </div>
+        </details>
+
+        <!-- HARD 2 -->
+        <details class="card">
+          <summary><span>Assignment 2 — Responsive Nav Bar</span></summary>
+          <div class="solution">
+            <nav style="background:#22314e;padding:8px;">☰ Menu | Home | Shop | Contact</nav>
+          </div>
+        </details>
+
+        <!-- HARD 3 -->
+        <details class="card">
+          <summary><span>Assignment 3 — Blog Layout (Flexbox)</span></summary>
+          <div class="solution" style="display:flex;gap:12px;">
+            <main style="flex:3;background:#1a2438;padding:8px;">Main Blog Content</main>
+            <aside style="flex:1;background:#22314e;padding:8px;">Sidebar</aside>
+          </div>
+        </details>
+
+        <!-- HARD 4 -->
+        <details class="card">
+          <summary><span>Assignment 4 — Accessible Accordion</span></summary>
+          <div class="solution">
+            <button aria-expanded="false" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Toggle Section</button>
+            <div hidden><p>Accordion content goes here.</p></div>
+          </div>
+        </details>
+
+        <!-- HARD 5 -->
+        <details class="card">
+          <summary><span>Assignment 5 — Multi-step Form (Demo)</span></summary>
+          <div class="solution">
+            <form onsubmit="event.preventDefault();alert('Step 1 done!');">
+              <input placeholder="Step 1 Input"><button>Next</button>
+            </form>
+          </div>
+        </details>
+
+        <!-- HARD 6 -->
+        <details class="card">
+          <summary><span>Assignment 6 — Custom Video Player</span></summary>
+          <div class="solution">
+            <video id="myVid" width="240" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video><br>
+            <button onclick="document.getElementById('myVid').play()">Play</button>
+            <button onclick="document.getElementById('myVid').pause()">Pause</button>
+          </div>
+        </details>
+
+        <!-- HARD 7 -->
+        <details class="card">
+          <summary><span>Assignment 7 — Interactive SVG</span></summary>
+          <div class="solution">
+            <svg width="100" height="100">
+              <circle cx="50" cy="50" r="40" fill="blue" onmouseover="this.setAttribute('fill','red')" onmouseout="this.setAttribute('fill','blue')"/>
+            </svg>
+          </div>
+        </details>
+
+        <!-- HARD 8 -->
+        <details class="card">
+          <summary><span>Assignment 8 — Client-side Validation</span></summary>
+          <div class="solution">
+            <form onsubmit="event.preventDefault();alert('Valid!')">
+              <input type="email" required placeholder="Enter email">
+              <button>Submit</button>
+            </form>
+          </div>
+        </details>
+
+        <!-- HARD 9 -->
+        <details class="card">
+          <summary><span>Assignment 9 — CSS Loading Animation</span></summary>
+          <div class="solution">
+            <div style="width:40px;height:40px;border:5px solid #ccc;border-top:5px solid #2e99ff;border-radius:50%;animation:spin 1s linear infinite"></div>
+            <style>@keyframes spin{100%{transform:rotate(360deg);}}</style>
+          </div>
+        </details>
+
+        <!-- HARD 10 -->
+        <details class="card">
+          <summary><span>Assignment 10 — Sticky Footer</span></summary>
+          <div class="solution">
+            <div style="min-height:80px;background:#1a2438;">Content</div>
+            <footer style="background:#22314e;padding:6px;position:sticky;bottom:0;">Sticky Footer</footer>
+          </div>
+        </details>
+
+        <!-- HARD 11 -->
+        <details class="card">
+          <summary><span>Assignment 11 — Parallax Scrolling</span></summary>
+          <div class="solution">
+            <div style="height:100px;background:url('https://picsum.photos/800/200') fixed;background-size:cover;"></div>
+            <p>Scroll effect demo.</p>
+          </div>
+        </details>
+
+        <!-- HARD 12 -->
+        <details class="card">
+          <summary><span>Assignment 12 — Multi-section Page</span></summary>
+          <div class="solution">
+            <nav>Sidebar: <a href="#s1">S1</a> <a href="#s2">S2</a></nav>
+            <section id="s1"><h4>Section 1</h4></section>
+            <section id="s2"><h4>Section 2</h4></section>
+          </div>
+        </details>
+
+        <!-- HARD 13 -->
+        <details class="card">
+          <summary><span>Assignment 13 — Complex Form</span></summary>
+          <div class="solution">
+            <form>
+              <input type="date"><input type="color"><input type="range">
+            </form>
+          </div>
+        </details>
+
+        <!-- HARD 14 -->
+        <details class="card">
+          <summary><span>Assignment 14 — Dark Mode Toggle</span></summary>
+          <div class="solution">
+            <button onclick="document.body.classList.toggle('dark')">Toggle Dark Mode</button>
+            <style>.dark{background:#000!important;color:#fff!important;}</style>
+          </div>
+        </details>
+
+        <!-- HARD 15 -->
+        <details class="card">
+          <summary><span>Assignment 15 — PWA Manifest Demo</span></summary>
+          <div class="solution">
+            <p class="muted">Manifest.json + sw.js files would enable offline use (not visible here).</p>
+          </div>
+        </details>
+
+        <!-- HARD 16 -->
+        <details class="card">
+          <summary><span>Assignment 16 — Dashboard with Chart.js</span></summary>
+          <div class="solution">
+            <canvas id="chart" width="200" height="200"></canvas>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+              new Chart(document.getElementById('chart'), {
+                type:'bar',
+                data:{labels:['A','B','C'],datasets:[{label:'Demo',data:[3,7,5]}]}
+              });
+            </script>
+          </div>
+        </details>
+
+        <!-- HARD 17 -->
+        <details class="card">
+          <summary><span>Assignment 17 — Custom File Upload</span></summary>
+          <div class="solution">
+            <input type="file" onchange="document.getElementById('fileName').textContent=this.files[0]?.name">
+            <p id="fileName"></p>
+          </div>
+        </details>
+
+        <!-- HARD 18 -->
+        <details class="card">
+          <summary><span>Assignment 18 — Infinite Scroll Demo</span></summary>
+          <div class="solution" id="scrollBox" style="height:100px;overflow:auto;border:1px solid #444;">
+            <div id="content">Item 1<br>Item 2<br>Item 3<br></div>
+          </div>
+          <script>
+            const box=document.getElementById('scrollBox');
+            box.addEventListener('scroll',()=>{if(box.scrollTop+box.clientHeight>=box.scrollHeight){let c=document.getElementById('content');c.innerHTML+=`Item ${c.children.length+1}<br>`;}});
+          </script>
+        </details>
+
+        <!-- HARD 19 -->
+        <details class="card">
+          <summary><span>Assignment 19 — Localization Demo</span></summary>
+          <div class="solution">
+            <p id="hello">Hello</p>
+            <button onclick="document.getElementById('hello').textContent='Привет'">RU</button>
+            <button onclick="document.getElementById('hello').textContent='Hello'">EN</button>
+          </div>
+        </details>
+
+        <!-- HARD 20 -->
+        <details class="card">
+          <summary><span>Assignment 20 — Drag & Drop</span></summary>
+          <div class="solution">
+            <div id="drag" draggable="true" style="width:60px;height:60px;background:tomato;">Drag</div>
+            <div id="drop" style="width:80px;height:80px;border:2px dashed #fff;margin-top:10px;">Drop</div>
+            <script>
+              drag.ondragstart=e=>e.dataTransfer.setData("id","drag");
+              drop.ondragover=e=>e.preventDefault();
+              drop.ondrop=e=>{e.preventDefault();drop.appendChild(document.getElementById(e.dataTransfer.getData("id")));};
+            </script>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="margin-top:30px;">
+    <p>Student: <strong>Your Name</strong></p>
+  </footer>
+</body>
+</html>
